@@ -1,0 +1,89 @@
+module vending_machine(
+    input clk,
+    input reset,
+    input coin5,
+    input coin10,
+
+    output reg dispense,
+    output reg change
+);
+
+
+parameter IDLE = 2'b00;
+parameter FIVE = 2'b01;
+parameter TEN  = 2'b10;
+parameter DISP = 2'b11;
+
+
+reg [1:0] state;
+
+
+always @(posedge clk or posedge reset)
+begin
+
+    if(reset)
+    begin
+        state <= IDLE;
+        dispense <= 0;
+        change <= 0;
+    end
+
+    else
+    begin
+
+        dispense <= 0;
+        change <= 0;
+
+        case(state)
+
+        IDLE:
+        begin
+            if(coin5)
+                state <= FIVE;
+
+            else if(coin10)
+                state <= TEN;
+        end
+
+
+        FIVE:
+        begin
+            if(coin10)
+                state <= DISP;
+
+            else if(coin5)
+                state <= TEN;
+        end
+
+
+        TEN:
+        begin
+            if(coin5)
+                state <= DISP;
+
+            else if(coin10)
+                begin
+                    state <= DISP;
+                    change <= 1;
+                end
+        end
+
+
+        DISP:
+        begin
+            dispense <= 1;
+            state <= IDLE;
+        end
+
+
+        default:
+            state <= IDLE;
+
+
+        endcase
+
+    end
+
+end
+
+endmodule

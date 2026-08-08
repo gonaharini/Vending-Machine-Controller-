@@ -1,0 +1,5 @@
+Time	Input	Output
+0 ns	Reset	Idle
+20 ns	Insert 5	State = FIVE
+40 ns	Insert 10	Dispense = 1
+80 ns	Insert 10+10	Dispense = 1, Change = 1
